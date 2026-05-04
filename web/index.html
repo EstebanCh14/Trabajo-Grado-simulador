@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor Antifraude</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1>Fraud Flow Monitor</h1>
+      <p>Ingesta en tiempo real de transacciones y scoring de riesgo.</p>
+      <div class="kpis">
+        <article class="kpi-card">
+          <span>Total</span>
+          <strong id="kpi-total">0</strong>
+        </article>
+        <article class="kpi-card warning">
+          <span>Sospechosas</span>
+          <strong id="kpi-sospechosas">0</strong>
+        </article>
+        <article class="kpi-card danger">
+          <span>Fraude</span>
+          <strong id="kpi-fraude">0</strong>
+        </article>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Transacciones Recientes</h2>
+        <div class="panel-actions">
+          <button id="clear-data-btn" type="button" class="clear-btn">Limpiar datos</button>
+          <span id="last-update">Sin datos</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Ciudad</th>
+              <th>Monto USD</th>
+              <th>Dispositivo</th>
+              <th>Hora</th>
+              <th>Risk Score</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+:root {
+  --bg-0: #f6f7f9;
+  --bg-1: #ffffff;
+  --ink-1: #0f172a;
+  --ink-2: #334155;
+  --line: #dbe2ea;
+  --ok: #0f766e;
+  --warn: #b45309;
+  --danger: #b91c1c;
+  --accent: #0369a1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  background: radial-gradient(circle at top left, #d9eef8 0%, var(--bg-0) 35%), var(--bg-0);
+  color: var(--ink-1);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(20px);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.bg-shape-1 {
+  width: 280px;
+  height: 280px;
+  background: #7dd3fc;
+  top: -80px;
+  right: -60px;
+}
+
+.bg-shape-2 {
+  width: 220px;
+  height: 220px;
+  background: #fde68a;
+  bottom: 20px;
+  left: -70px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2vw, 2.2rem);
+  letter-spacing: -0.03em;
+}
+
+.header p {
+  margin: 6px 0 16px;
+  color: var(--ink-2);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi-card {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.kpi-card span {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.kpi-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.6rem;
+}
+
+.kpi-card.warning strong {
+  color: var(--warn);
+}
+
+.kpi-card.danger strong {
+  color: var(--danger);
+}
+
+.panel {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clear-btn {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #b91c1c;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #ffe4e6;
+}
+
+.clear-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.panel-header span {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge.segura {
+  background: #ccfbf1;
+  color: var(--ok);
+}
+
+.badge.sospechosa {
+  background: #fef3c7;
+  color: var(--warn);
+}
+
+.badge.fraude {
+  background: #fee2e2;
+  color: var(--danger);
+}
+
+@media (max-width: 780px) {
+  .container {
+    padding: 14px;
+  }
+
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+}
